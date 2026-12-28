@@ -37,10 +37,11 @@ class Logarte {
 
   final logs = ValueNotifier(<LogarteEntry>[]);
   void _add(LogarteEntry entry) {
-    if (logs.value.length > logBufferLength) {
-      logs.value.removeAt(0);
+    final entries = [entry, ...logs.value];
+    if (entries.length > logBufferLength) {
+      entries.removeLast();
     }
-    logs.value = [entry, ...logs.value];
+    logs.value = entries;
   }
 
   @Deprecated('Use logarte.log() instead')
